@@ -20,61 +20,59 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 **Priority Sequence**:
 1. **Complete Model Development** (85% → 100%) - 2-3 weeks
 2. **Parameter Estimation** using historical data - 4-6 weeks  
-3. **Pilot Design** with strategic scoping - 6-8 weeks
-4. **Validation Framework** development - 4-6 weeks
+3. **Pilot Design** with strategic scoping
+4. **Validation Framework** development
 
 ---
 
 ## Phase 1: Complete Model Development (IMMEDIATE PRIORITY)
 
-**Timeline**: 2-3 weeks  
 **Goal**: Bring model development from 85% to 100%
 
 ### 1.1 Implement Missing Agent Types (HIGH)
 
-**CharityAgent/RedistributorAgent** (2-3 days):
+**CharityAgent/RedistributorAgent**:
 - State variables: redistribution_budget, recipient_selection_strategy, transparency_level, overhead_ratio
 - Behavior: Collect contributions, identify recipients, distribute funds, track effectiveness
 - Files: `src/models/charity_agent.py`, `src/tests/test_charity_agent.py`
 
-**CentralLedgerAgent** (2-3 days):
+**CentralLedgerAgent**:
 - State variables: total_money_supply, issuance_rate, destruction_rate, policy_parameters
 - Behavior: Monitor aggregates, implement policy, coordinate agents, maintain ledger
 - Files: `src/models/central_ledger.py`, `src/tests/test_central_ledger.py`
 
 ### 1.2 Refactor Code Architecture (MEDIUM)
 
-**Extract Agent Behavior Strategies** (2 days):
+**Extract Agent Behavior Strategies**:
 - Implement strategy pattern for pluggable behaviors
 - Create ConsumptionStrategy, RedistributionStrategy, LaborSupplyStrategy classes
 - Files: `src/models/agent_strategies.py`
 
-**Modularize Network Topology** (1-2 days):
+**Modularize Network Topology**:
 - Separate NetworkTopologyFactory with support for erdos_renyi, scale_free, small_world
 - Files: `src/simulations/network_topology.py`, `src/tests/test_network_topology.py`
 
-**Implement Observer Pattern for Metrics** (1-2 days):
+**Implement Observer Pattern for Metrics**:
 - Create MetricsObserver base class with InequalityMetricsObserver, MonetaryMetricsObserver
 - Files: `src/analysis/metrics_observers.py`
 
 ### 1.3 Enhance Documentation (MEDIUM)
 
-**Architecture Diagrams** (1 day):
+**Architecture Diagrams**:
 - Create Mermaid diagrams: system overview, agent interaction, monetary rule flow, data flow
 - Location: `docs/architecture/`
 
-**Example Scripts** (1-2 days):
+**Example Scripts**:
 - Create 5+ examples: basic simulation, parameter sweep, custom rule, network analysis, visualization
 - Location: `examples/`
 
 ---
 
 ## Phase 2: Parameter Estimation & Behavioral Calibration (HIGH PRIORITY)
-
-**Timeline**: 4-6 weeks  
+ 
 **Goal**: Calibrate model using historical data (problem_spec.md Step 2)
 
-### 2.1 Data Collection & Preparation (1-2 weeks)
+### 2.1 Data Collection & Preparation 
 
 **Acquire Real-World Datasets**:
 - OECD wealth distribution (38 countries, 1974-2021) → `data_raw/oecd_wealth/`
@@ -118,7 +116,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Network moment matching: degree distribution, clustering, path length
 - Implementation: `src/calibration/network_calibration.py`
 
-### 2.3 Model Validation (1-2 weeks)
+### 2.3 Model Validation 
 
 **Historical Backtesting**:
 - Compare simulated vs. historical: Gini, velocity, credit cycles, employment
@@ -139,7 +137,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 
 **Acceptance**: <20% error on key metrics, pilot results replicated within 25%
 
-### 2.4 Delta Mechanism Parameter Optimization (1 week)
+### 2.4 Delta Mechanism Parameter Optimization 
 
 **Optimize Parameters**:
 - Grid search + Bayesian optimization for phi, window_size, redistribution_weight, base_cost
@@ -155,10 +153,9 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 
 ## Phase 3: Pilot Design (MEDIUM PRIORITY)
 
-**Timeline**: 6-8 weeks  
 **Goal**: Design small-scale testing protocol
 
-### 3.1 Pilot Scope Definition (1 week)
+### 3.1 Pilot Scope Definition 
 
 **Scale Options**:
 1. Micro-Pilot: 100-500 participants, 6 months (proof-of-concept)
@@ -173,7 +170,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Technical architecture: Digital wallet, transaction processing, surplus detection, governance
 - Governance structure: Voting rights, parameter adjustment, dispute resolution
 
-### 3.2 Participant Recruitment & Selection (2-3 weeks)
+### 3.2 Participant Recruitment & Selection 
 
 **Recruitment Strategy**:
 - Outreach: Community organizations, social media, academic partnerships
@@ -184,7 +181,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Stratified random sampling
 - Informed consent with ethics board approval
 
-### 3.3 Data Collection Protocol (2 weeks)
+### 3.3 Data Collection Protocol 
 
 **Data Types**:
 - Transaction: All transfers with timestamps, amounts, types
@@ -196,7 +193,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Anonymization, encryption, access controls
 - Participant data rights (access, deletion)
 
-### 3.4 Pilot Evaluation Framework (1-2 weeks)
+### 3.4 Pilot Evaluation Framework 
 
 **Success Metrics** (from problem_spec.md):
 - Surplus detection accuracy: ≥80%
@@ -208,7 +205,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Hypothesis tests, power analysis, multiple comparison corrections
 - Monthly progress reports, quarterly evaluations, final report
 
-### 3.5 Risk Management (1 week)
+### 3.5 Risk Management 
 
 **Identify Risks**:
 - Technical: System failures, security breaches, data loss
@@ -224,10 +221,9 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 
 ## Phase 4: Validation Framework (MEDIUM PRIORITY)
 
-**Timeline**: 4-6 weeks  
 **Goal**: Establish testing and evaluation procedures
 
-### 4.1 Multi-Scale Validation Approach (1-2 weeks)
+### 4.1 Multi-Scale Validation Approach 
 
 **Level 1: Component Validation**
 - Unit testing (>90% coverage), property-based testing, formal verification
@@ -241,7 +237,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Pilot evaluation, historical validation, cross-system comparison
 - Implementation: `src/validation/real_world_validation.py`
 
-### 4.2 Comparative Analysis Framework (2 weeks)
+### 4.2 Comparative Analysis Framework 
 
 **Baseline Systems**:
 - Traditional fiat, demurrage, mutual credit, cryptocurrency, local currencies
@@ -255,7 +251,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 - Statistical comparison, visualization, tradeoff analysis
 - Implementation: `src/analysis/comparative_analysis.py`
 
-### 4.3 Longitudinal Evaluation Framework (1-2 weeks)
+### 4.3 Longitudinal Evaluation Framework 
 
 **Time Horizons**:
 - Short-term (0-6 months): Adoption, initial stability
@@ -272,7 +268,7 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 **Data Management**:
 - Time-series database (InfluxDB), data versioning (DVC)
 
-### 4.4 External Validation & Replication (1 week)
+### 4.4 External Validation & Replication 
 
 **Replication Package**:
 - Complete code, calibrated parameters, synthetic datasets, instructions
@@ -286,19 +282,18 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 
 ## Phase 5: Integration & Deployment (LOW PRIORITY)
 
-**Timeline**: 8-12 weeks  
 **Goal**: Prepare for real-world deployment
 
-### 5.1 Technical Infrastructure (4-6 weeks)
+### 5.1 Technical Infrastructure 
 - Production system: Scalable backend, mobile/web apps, monitoring dashboard
 - Integration: Payment gateways, banking systems, regulatory reporting
 - DevOps: CI/CD, automated testing, monitoring, disaster recovery
 
-### 5.2 Governance Implementation (2-3 weeks)
+### 5.2 Governance Implementation 
 - Democratic platform: Voting, proposals, parameter adjustment, transparency
 - Community management: Onboarding, support, dispute resolution, engagement
 
-### 5.3 Legal & Regulatory Compliance (2-4 weeks)
+### 5.3 Legal & Regulatory Compliance   
 - Legal framework: Terms of service, privacy policy, compliance, IP protection
 - Regulatory engagement: Identify bodies, prepare submissions, obtain approvals
 
@@ -313,8 +308,6 @@ This document outlines the sequence of activities needed to advance the Delta-Mo
 | 3. Pilot Design | MEDIUM | 6-8 weeks | Phase 2 |
 | 4. Validation Framework | MEDIUM | 4-6 weeks | Phase 2 (parallel) |
 | 5. Integration & Deployment | LOW | 8-12 weeks | Phases 3 & 4 |
-
-**Total Timeline**: ~6-9 months to pilot readiness
 
 ---
 
