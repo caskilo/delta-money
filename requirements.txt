@@ -1,0 +1,27 @@
+# Delta-Money Project Dependencies
+# Python 3.8+ required
+
+# Core scientific computing
+numpy>=1.19.0
+pandas>=1.1.0
+scipy>=1.5.0
+
+# Visualization
+matplotlib>=3.3.0
+seaborn>=0.11.0
+
+# Network analysis
+networkx>=2.5
+
+# Testing
+pytest>=6.0.0
+pytest-cov>=2.10.0
+hypothesis>=6.0.0
+
+# Data processing
+scikit-learn>=0.24.0
+
+# Optional: Advanced features
+# SALib>=1.4.0  # Sensitivity analysis
+# numba>=0.53.0  # Performance optimization
+# jupyter>=1.0.0  # Interactive notebooks
